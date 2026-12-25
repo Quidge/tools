@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What's the temp? 145°F.">
+  <meta name="theme-color" content="#121212">
+  <title>What's the temp?</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --text-primary: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+    }
+
+    #app {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 5vw, 2rem);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: clamp(4rem, 20vw, 9rem);
+      font-weight: 200;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <h1>What's the temp?</h1>
+    <p>145°F</p>
+  </main>
+</body>
+</html>
