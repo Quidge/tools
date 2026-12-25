@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="What's the temp? 116°F.">
+  <meta name="description" content="What's the temp? 119°F (6:10 PM).">
   <meta name="theme-color" content="#121212">
   <title>What's the temp?</title>
   <style>
@@ -43,11 +43,16 @@
       line-height: 1.25;
     }
 
-    p {
+    .temp {
       font-size: clamp(4rem, 20vw, 9rem);
       font-weight: 200;
       line-height: 1.1;
       letter-spacing: -0.03em;
+    }
+
+    .time {
+      font-size: clamp(1.25rem, 5vw, 2rem);
+      line-height: 1.25;
     }
 
     button {
@@ -111,12 +116,23 @@
     #qr-dialog button {
       padding: 0 24px;
     }
+
+    /* Short screens (phone sideways): keep the icon clear of the centered text. */
+    @media (max-height: 500px) {
+      #qr-open {
+        right: calc(16px + env(safe-area-inset-right));
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        left: auto;
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
   <main id="app">
     <h1>What's the temp?</h1>
-    <p>116°F</p>
+    <p class="temp">119°F</p>
+    <p class="time">(6:10 PM)</p>
   </main>
 
   <button type="button" id="qr-open" aria-label="Show QR code for this page" aria-haspopup="dialog">
